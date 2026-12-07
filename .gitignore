@@ -8,3 +8,4 @@ developer.mix
 token.txt
 *.secret
 bin/*.pdb
+.vs/
