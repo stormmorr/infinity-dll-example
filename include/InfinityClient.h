@@ -3,12 +3,11 @@
 #include <winrt/Windows.Foundation.h>
 #include <string>
 #include <stdexcept>
+#include <type_traits>
+#include <vector>
 #include <windows.h>
 
 #include "InfinityAPI.h" // same header as DLL exports
-
-using InitializeLicense_t = bool (*)(const char*);
-InitializeLicense_t m_InitializeLicense = nullptr;
 
 class InfinityClient
 {
@@ -19,12 +18,23 @@ public:
         if(!m_module)
             throw std::runtime_error("Failed to load Infinity.dll");
 
-        LoadFunctions();
-
-        m_obj = m_Create();
-        if(!m_obj)
-            throw std::runtime_error("Infinity_Create returned null");
+        try
+        {
+            LoadFunctions();
+            m_obj = m_Create();
+            if(!m_obj)
+                throw std::runtime_error("Infinity_Create returned null");
+        }
+        catch (...)
+        {
+            FreeLibrary(m_module);
+            m_module = nullptr;
+            throw;
+        }
     }
+
+    InfinityClient(const InfinityClient&) = delete;
+    InfinityClient& operator=(const InfinityClient&) = delete;
 
     ~InfinityClient()
     {
