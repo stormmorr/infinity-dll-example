@@ -9,3 +9,5 @@ token.txt
 *.secret
 bin/*.pdb
 .vs/
+build/
+bin/x64/

@@ -15,6 +15,23 @@ Keep credentials, tokens, `developer.mix`, licenses and other private data out
 of this public repository. Refer to your DLL's licensing instructions for
 files and server settings needed at runtime.
 
+### Visual Studio 2022
+
+Install the **Desktop development with C++** workload and a Windows 10 or 11
+SDK with C++/WinRT headers. Open `InfinityExample.vcxproj`, select **x64** and
+**Debug** or **Release**, then choose **Build**. The project copies DLLs from
+`bin` to `bin\x64\Debug` or `bin\x64\Release` next to `InfinityTest.exe`.
+Start without debugging with **Ctrl+F5**, or debug with **F5**. The debugger's
+working directory is the repository root, where the DLL may expect its license
+files; consult the DLL's licensing instructions for the required files.
+
+The project uses the release dynamic C++ runtime (`/MD`) for both
+configurations, matching the previously described DLL build. Building and
+running require an x64 DLL and compatible runtime dependencies; a successful
+build alone does not validate licensing or server access.
+
+### Command line
+
 From the **x64 Native Tools Command Prompt for Visual Studio 2022**, in the
 repository directory:
 
