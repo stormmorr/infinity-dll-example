@@ -106,8 +106,12 @@
   <ItemGroup>
     <None Include="PropertySheet.props" />
   </ItemGroup>
-  <ItemGroup Condition="Exists('$(ProjectDir)bin\$(Platform)')">
-    <Content Include="$(ProjectDir)bin\$(Platform)\*.dll">
+  <ItemGroup>
+    <Content Include="bin\$(Platform)\InfinityDll.dll">
+      <Link>InfinityDll.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="bin\$(Platform)\*.dll" Exclude="bin\$(Platform)\InfinityDll.dll">
       <Link>%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

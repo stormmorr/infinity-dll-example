@@ -7,8 +7,8 @@ creates an `InfinityClient`, sends eight bools, retrieves the share chain, and
 checks the recovered bools. The DLL remains responsible for its own server,
 network and license configuration. This example does not bypass licensing.
 
-There is also a separate C++/WinRT UWP test app for Win32, x64, and ARM64. The
-UWP DLL binaries are not included yet; see [UWP test app](#uwp-test-app).
+There is also a separate C++/WinRT UWP test app for Win32, x64, and ARM64;
+see [UWP test app](#uwp-test-app).
 
 ## Desktop example
 
@@ -70,9 +70,10 @@ uwp\bin\ARM64\InfinityDll.dll
 
 The project automatically packages `.dll` files from the folder matching the
 selected Visual Studio platform. For example, a **Win32** build includes files
-from `uwp\bin\Win32`; x64 and ARM64 builds use their matching folders. **No UWP
-binaries are included yet.** The existing `bin\Infinity.dll` is the desktop DLL,
-not the UWP DLL. Never commit license files or credentials with the binaries.
+from `uwp\bin\Win32`; x64 and ARM64 builds use their matching folders. In Solution
+Explorer, the selected platform's `InfinityDll.dll` appears under the **bin**
+filter as content. The existing `bin\Infinity.dll` is the desktop DLL, not the
+UWP DLL. Never commit license files or credentials with the binaries.
 
 ### Build and run
 
@@ -80,8 +81,8 @@ not the UWP DLL. Never commit license files or credentials with the binaries.
    C++/WinRT tools, the Windows 10/11 SDK, and the C++ build tools for the
    architectures you want to test.
 2. Open `uwp\InfinityUwpTest.sln`. In the toolbar, select **Debug** and one of
-   **Win32**, **x64**, or **ARM64**. Put the matching `InfinityDll.dll` and any
-   required runtime DLLs into that platform's `uwp\bin` folder above.
+   **Win32**, **x64**, or **ARM64**. The matching `InfinityDll.dll` is in that
+   platform's `uwp\bin` folder above; add any required runtime DLLs alongside it.
 3. Build and deploy with **F5**. If Visual Studio asks for a package signing
    certificate, create a local test certificate whose publisher matches
    `CN=Infinity UWP Test` in `Package.appxmanifest`. The sample manifest grants
@@ -90,10 +91,9 @@ not the UWP DLL. Never commit license files or credentials with the binaries.
    Studio's **Output → Debug** window shows the input, share chain, recovered
    bools and detailed errors.
 
-The project can compile before the DLLs are added because it loads the DLL at
-runtime. Clicking the button without the platform's DLL will report a load
-failure. `InfinityDll.dll` and every native dependency must match the selected
-architecture and be packaged at the app's package root.
+The project loads the DLL at runtime. `InfinityDll.dll` and every native
+dependency must match the selected architecture and be packaged at the app's
+package root.
 
 The sample calls `InitializeLicense()` without arguments, as confirmed for the
 UWP DLL. It does not create or pass a license file path; configure any license
