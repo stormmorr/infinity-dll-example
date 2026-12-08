@@ -1,6 +1,6 @@
 #pragma once
 
-#include "MainPage.xaml.g.h"
+#include "MainPage.g.h"
 
 namespace winrt::InfinityUwpTest::implementation
 {
