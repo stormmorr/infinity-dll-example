@@ -17,3 +17,5 @@ uwp/ARM64/
 uwp/AppPackages/
 uwp/Generated Files/
 uwp/packages/
+/uwp/InfinityUwpTest/x64/Debug
+/.gitignore
