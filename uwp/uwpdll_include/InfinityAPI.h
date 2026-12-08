@@ -20,9 +20,9 @@ rights to use, modify, and/or relicense this code without notice.
 //  - Define neither when consuming the DLL
 
 #ifdef INFINITY_DLL_EXPORTS
-	#define INFINITY_API __declspec(dllexport)
+    #define INFINITY_API __declspec(dllexport)
 #else
-	#define INFINITY_API __declspec(dllimport)
+    #define INFINITY_API __declspec(dllimport)
 #endif
 
 #ifdef __cplusplus

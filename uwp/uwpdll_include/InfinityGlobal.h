@@ -20,7 +20,6 @@ class Infinity_Global
 {
 public:
     Infinity_Global();
-    ~Infinity_Global() {}
 
     void acPush_Digit_String(std::string f_String);
     void acPush_Char_String(std::string f_String);
@@ -45,4 +44,11 @@ public:
     int ac_Get_Bool(wchar_t** outStr, size_t* outLen);
 
 	void FreeMemory(wchar_t* ptr);
+
+    uint64_t m_Activate_Count;
+
+private:
+    std::string m_ShareChain;
+    std::vector<int>  m_Digits;
+    std::vector<char> m_Chars;
 };
