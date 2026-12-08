@@ -2,12 +2,15 @@
 
 Example of how to use Infinity Dll.
 
-Windows x64 C++17 console example that initializes `Infinity.dll`'s license,
+The desktop example is a Windows x64 C++17 console program that initializes `Infinity.dll`'s license,
 creates an `InfinityClient`, sends eight bools, retrieves the share chain, and
 checks the recovered bools. The DLL remains responsible for its own server,
 network and license configuration. This example does not bypass licensing.
 
-## Files and setup
+There is also a separate C++/WinRT UWP page example for Win32, x64, and ARM64.
+The UWP binaries are not included yet; see [UWP example](#uwp-example).
+
+## Desktop example
 
 The supplied DLL is in `bin\Infinity.dll`. Put any required redistributable
 runtime DLL dependencies alongside it.
@@ -44,6 +47,66 @@ The executable and DLL must have the same architecture. The executable is built
 in `bin` so that Windows can find `Infinity.dll` beside it. The DLL's license
 files may be relative to the working directory; the commands above run from the
 repository directory.
+
+## UWP example
+
+`uwp\MainPage.cpp` is a page example based on the `Quantum_Angel` C++/WinRT
+project; it is **not** a complete UWP project or a replacement for the desktop
+console example. `uwp\InfinityClient.h` is the UWP variant of the client and
+uses `LoadPackagedLibrary(L"InfinityDll.dll", 0)`. Keep it separate from
+`include\InfinityClient.h`, which loads the desktop DLL.
+
+Put each UWP DLL and any architecture-matched runtime DLL dependencies in the
+corresponding folder:
+
+```text
+uwp\bin\Win32\InfinityDll.dll   # Win32 / x86
+uwp\bin\x64\InfinityDll.dll
+uwp\bin\ARM64\InfinityDll.dll
+```
+
+These are placeholders: **no UWP binaries are provided in this repository yet**.
+The existing `bin\Infinity.dll` is the desktop DLL, not the UWP DLL. Never commit
+license files or credentials with the binaries.
+
+### Using the page in a UWP app
+
+1. Install Visual Studio's **Universal Windows Platform development** workload
+   with C++/WinRT tools, the Windows SDK, and the C++ tools for the target
+   architectures. Open or create a C++/WinRT UWP XAML app. Select C++17 in
+   **Project Properties → C/C++ → Language → C++ Language Standard** for each
+   configuration.
+2. Copy the contents of `uwp\MainPage.cpp` into your app's `MainPage.cpp`, and
+   adapt it to your app's generated namespace, `MainPage.h`, XAML button and
+   handler declarations. If your page does not declare
+   `MyProperty`, remove those two example methods. Keep your project's `pch.h`.
+   Add the repository's `uwp` and `include` folders, in that order, to
+   **C/C++ → General → Additional Include Directories**, so the UWP client and
+   shared `InfinityAPI.h` are found.
+3. Select the app's target platform, then add that platform's `InfinityDll.dll`
+   and its required runtime DLLs to the UWP project as existing files. Set
+   **Content** to `Yes` and **Copy to Output Directory** to `Copy if newer` in
+   each DLL's properties. Ensure they are packaged at the app package root,
+   alongside the app executable, not just present in the repository. When changing
+   platform, replace the project entries with the matching DLLs; the folders
+   above do not automatically select or package binaries.
+4. Build and deploy the app. Click the button and open Visual Studio's
+   **Output → Debug** window to see the input, share chain and recovered bits.
+   The button reports success only if the round trip matches.
+
+The sample calls `InitializeLicense()` without arguments, as confirmed for the
+UWP DLL. It does not create or pass a license file path; configure any license
+files and network access according to your DLL's actual requirements. UWP
+`ApplicationData::Current().LocalFolder()` is writable, whereas the installed
+package is not. Do not assume the DLL reads a file from LocalFolder unless its
+implementation says so. The example runs synchronously on the UI thread;
+long-running network or compression work should be moved off the UI thread in a
+production app. Debug output may contain a share chain; don't publish sensitive
+output.
+
+These UWP binaries, their dependencies and the sample have not been tested
+together here. Test the packaged app for each architecture, including licensing,
+and run the Windows App Certification Kit before Store distribution.
 
 ## ABI assumptions
 
