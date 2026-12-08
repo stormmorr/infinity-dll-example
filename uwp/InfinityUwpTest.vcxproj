@@ -58,7 +58,7 @@
       <TreatWarningAsError>false</TreatWarningAsError>
       <AdditionalOptions>%(AdditionalOptions) /bigobj</AdditionalOptions>
       <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)..\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)uwpdll_include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateWindowsMetadata>false</GenerateWindowsMetadata>
@@ -75,8 +75,9 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="App.h"><DependentUpon>App.xaml</DependentUpon></ClInclude>
     <ClInclude Include="MainPage.h"><DependentUpon>MainPage.xaml</DependentUpon></ClInclude>
-    <ClInclude Include="InfinityClient.h" />
-    <ClInclude Include="..\include\InfinityAPI.h" />
+    <ClInclude Include="uwpdll_include\InfinityClient.h" />
+    <ClInclude Include="uwpdll_include\InfinityAPI.h" />
+    <ClInclude Include="uwpdll_include\InfinityGlobal.h" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"><SubType>Designer</SubType></ApplicationDefinition>

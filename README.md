@@ -53,9 +53,11 @@ repository directory.
 `uwp\InfinityUwpTest.sln` is a complete C++/WinRT UWP test-app project, separate
 from the desktop console solution. Its page initializes the UWP DLL license,
 creates an `InfinityClient`, sends eight bools, and verifies that the recovered
-bools match. `uwp\InfinityClient.h` loads the packaged DLL with
-`LoadPackagedLibrary(L"InfinityDll.dll", 0)`; keep it separate from
-`include\InfinityClient.h`, which loads the desktop DLL.
+bools match. The UWP headers are in `uwp\uwpdll_include\`: `InfinityAPI.h`,
+`InfinityClient.h`, and `InfinityGlobal.h`. The UWP project uses this folder as
+an include directory. Its `InfinityClient.h` loads the packaged DLL with
+`LoadPackagedLibrary(L"InfinityDll.dll", 0)`; the desktop headers remain
+separately in `include\`, where `InfinityClient.h` loads the desktop DLL.
 
 Put each UWP DLL and any architecture-matched runtime DLL dependencies in the
 corresponding folder:
