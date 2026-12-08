@@ -30,7 +30,7 @@ void App::OnLaunched(LaunchActivatedEventArgs const& args)
     }
 
     if (!rootFrame.Content())
-        rootFrame.Navigate(xaml_typename<MainPage>(), box_value(args.Arguments()));
+        rootFrame.Navigate(xaml_typename<InfinityUwpTest::MainPage>(), box_value(args.Arguments()));
 
     Window::Current().Activate();
 }

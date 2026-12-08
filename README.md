@@ -80,7 +80,9 @@ UWP DLL. Never commit license files or credentials with the binaries.
 1. In Visual Studio 2022, install **Universal Windows Platform development**,
    C++/WinRT tools, the Windows 10/11 SDK, and the C++ build tools for the
    architectures you want to test.
-2. Open `uwp\InfinityUwpTest.sln`. In the toolbar, select **Debug** and one of
+2. Open `uwp\InfinityUwpTest.sln`. Right-click the solution and choose **Restore
+   NuGet Packages** to install `Microsoft.Windows.CppWinRT` 2.0.250303.1. In the
+   toolbar, select **Debug** and one of
    **Win32**, **x64**, or **ARM64**. The matching `InfinityDll.dll` is in that
    platform's `uwp\bin` folder above; add any required runtime DLLs alongside it.
 3. Build and deploy with **F5**. If Visual Studio asks for a package signing
