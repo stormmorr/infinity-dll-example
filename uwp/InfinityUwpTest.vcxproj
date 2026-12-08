@@ -75,7 +75,7 @@
       <TreatWarningAsError>false</TreatWarningAsError>
       <AdditionalOptions>%(AdditionalOptions) /bigobj</AdditionalOptions>
       <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>$(ProjectDir)uwpdll_include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateWindowsMetadata>false</GenerateWindowsMetadata>
@@ -103,9 +103,9 @@
     <ClInclude Include="MainPage.h">
       <DependentUpon>MainPage.xaml</DependentUpon>
     </ClInclude>
-    <ClInclude Include="uwpdll_include\InfinityClient.h" />
-    <ClInclude Include="uwpdll_include\InfinityAPI.h" />
-    <ClInclude Include="uwpdll_include\InfinityGlobal.h" />
+    <ClInclude Include="include\InfinityClient.h" />
+    <ClInclude Include="include\InfinityAPI.h" />
+    <ClInclude Include="include\InfinityGlobal.h" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -148,20 +148,18 @@
     </Midl>
   </ItemGroup>
   <ItemGroup>
-    <None Include="libcrypto-3-x64.dll">
-      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</DeploymentContent>
-      <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</DeploymentContent>
-    </None>
     <None Include="PropertySheet.props" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="bin\$(Platform)\InfinityDll.dll">
       <Link>InfinityDll.dll</Link>
+      <DeploymentContent>true</DeploymentContent>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="bin\$(Platform)\*.dll" Exclude="bin\$(Platform)\InfinityDll.dll">
       <Link>%(Filename)%(Extension)</Link>
+      <DeploymentContent>true</DeploymentContent>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

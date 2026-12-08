@@ -22,9 +22,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
-    <ClInclude Include="uwpdll_include\InfinityClient.h" />
-    <ClInclude Include="uwpdll_include\InfinityAPI.h" />
-    <ClInclude Include="uwpdll_include\InfinityGlobal.h" />
+    <ClInclude Include="include\InfinityClient.h" />
+    <ClInclude Include="include\InfinityAPI.h" />
+    <ClInclude Include="include\InfinityGlobal.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\SplashScreen.png" />
@@ -39,9 +39,6 @@
   <ItemGroup>
     <None Include="PropertySheet.props" />
     <None Include="packages.config" />
-    <None Include="libcrypto-3-x64.dll">
-      <Filter>bin</Filter>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <Page Include="MainPage.xaml" />

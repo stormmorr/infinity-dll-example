@@ -53,7 +53,7 @@ repository directory.
 `uwp\InfinityUwpTest.sln` is a complete C++/WinRT UWP test-app project, separate
 from the desktop console solution. Its page initializes the UWP DLL license,
 creates an `InfinityClient`, sends eight bools, and verifies that the recovered
-bools match. The UWP headers are in `uwp\uwpdll_include\`: `InfinityAPI.h`,
+bools match. The UWP headers are in `uwp\include\`: `InfinityAPI.h`,
 `InfinityClient.h`, and `InfinityGlobal.h`. The UWP project uses this folder as
 an include directory. Its `InfinityClient.h` loads the packaged DLL with
 `LoadPackagedLibrary(L"InfinityDll.dll", 0)`; the desktop headers remain
@@ -64,8 +64,11 @@ corresponding folder:
 
 ```text
 uwp\bin\Win32\InfinityDll.dll   # Win32 / x86
+uwp\bin\Win32\libcrypto-3.dll
 uwp\bin\x64\InfinityDll.dll
+uwp\bin\x64\libcrypto-3-x64.dll
 uwp\bin\ARM64\InfinityDll.dll
+uwp\bin\ARM64\libcrypto-3-arm64.dll
 ```
 
 The project automatically packages `.dll` files from the folder matching the
@@ -96,6 +99,13 @@ UWP DLL. Never commit license files or credentials with the binaries.
 The project loads the DLL at runtime. `InfinityDll.dll` and every native
 dependency must match the selected architecture and be packaged at the app's
 package root.
+
+The sample loads `InfinityDll.dll` dynamically; that DLL in turn imports its
+platform's `libcrypto` DLL. The application does not directly link a crypto
+`.lib`, and adding one to the application would not remove the DLL's runtime
+dependency. The included OpenSSL DLLs must match the Infinity DLL's architecture
+and required exports. Verify UWP compatibility and test each packaged build
+before distribution.
 
 The sample calls `InitializeLicense()` without arguments, as confirmed for the
 UWP DLL. It does not create or pass a license file path; configure any license
