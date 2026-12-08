@@ -7,8 +7,8 @@ creates an `InfinityClient`, sends eight bools, retrieves the share chain, and
 checks the recovered bools. The DLL remains responsible for its own server,
 network and license configuration. This example does not bypass licensing.
 
-There is also a separate C++/WinRT UWP page example for Win32, x64, and ARM64.
-The UWP binaries are not included yet; see [UWP example](#uwp-example).
+There is also a separate C++/WinRT UWP test app for Win32, x64, and ARM64. The
+UWP DLL binaries are not included yet; see [UWP test app](#uwp-test-app).
 
 ## Desktop example
 
@@ -48,12 +48,13 @@ in `bin` so that Windows can find `Infinity.dll` beside it. The DLL's license
 files may be relative to the working directory; the commands above run from the
 repository directory.
 
-## UWP example
+## UWP test app
 
-`uwp\MainPage.cpp` is a page example based on the `Quantum_Angel` C++/WinRT
-project; it is **not** a complete UWP project or a replacement for the desktop
-console example. `uwp\InfinityClient.h` is the UWP variant of the client and
-uses `LoadPackagedLibrary(L"InfinityDll.dll", 0)`. Keep it separate from
+`uwp\InfinityUwpTest.sln` is a complete C++/WinRT UWP test-app project, separate
+from the desktop console solution. Its page initializes the UWP DLL license,
+creates an `InfinityClient`, sends eight bools, and verifies that the recovered
+bools match. `uwp\InfinityClient.h` loads the packaged DLL with
+`LoadPackagedLibrary(L"InfinityDll.dll", 0)`; keep it separate from
 `include\InfinityClient.h`, which loads the desktop DLL.
 
 Put each UWP DLL and any architecture-matched runtime DLL dependencies in the
@@ -65,34 +66,32 @@ uwp\bin\x64\InfinityDll.dll
 uwp\bin\ARM64\InfinityDll.dll
 ```
 
-These are placeholders: **no UWP binaries are provided in this repository yet**.
-The existing `bin\Infinity.dll` is the desktop DLL, not the UWP DLL. Never commit
-license files or credentials with the binaries.
+The project automatically packages `.dll` files from the folder matching the
+selected Visual Studio platform. For example, a **Win32** build includes files
+from `uwp\bin\Win32`; x64 and ARM64 builds use their matching folders. **No UWP
+binaries are included yet.** The existing `bin\Infinity.dll` is the desktop DLL,
+not the UWP DLL. Never commit license files or credentials with the binaries.
 
-### Using the page in a UWP app
+### Build and run
 
-1. Install Visual Studio's **Universal Windows Platform development** workload
-   with C++/WinRT tools, the Windows SDK, and the C++ tools for the target
-   architectures. Open or create a C++/WinRT UWP XAML app. Select C++17 in
-   **Project Properties → C/C++ → Language → C++ Language Standard** for each
-   configuration.
-2. Copy the contents of `uwp\MainPage.cpp` into your app's `MainPage.cpp`, and
-   adapt it to your app's generated namespace, `MainPage.h`, XAML button and
-   handler declarations. If your page does not declare
-   `MyProperty`, remove those two example methods. Keep your project's `pch.h`.
-   Add the repository's `uwp` and `include` folders, in that order, to
-   **C/C++ → General → Additional Include Directories**, so the UWP client and
-   shared `InfinityAPI.h` are found.
-3. Select the app's target platform, then add that platform's `InfinityDll.dll`
-   and its required runtime DLLs to the UWP project as existing files. Set
-   **Content** to `Yes` and **Copy to Output Directory** to `Copy if newer` in
-   each DLL's properties. Ensure they are packaged at the app package root,
-   alongside the app executable, not just present in the repository. When changing
-   platform, replace the project entries with the matching DLLs; the folders
-   above do not automatically select or package binaries.
-4. Build and deploy the app. Click the button and open Visual Studio's
-   **Output → Debug** window to see the input, share chain and recovered bits.
-   The button reports success only if the round trip matches.
+1. In Visual Studio 2022, install **Universal Windows Platform development**,
+   C++/WinRT tools, the Windows 10/11 SDK, and the C++ build tools for the
+   architectures you want to test.
+2. Open `uwp\InfinityUwpTest.sln`. In the toolbar, select **Debug** and one of
+   **Win32**, **x64**, or **ARM64**. Put the matching `InfinityDll.dll` and any
+   required runtime DLLs into that platform's `uwp\bin` folder above.
+3. Build and deploy with **F5**. If Visual Studio asks for a package signing
+   certificate, create a local test certificate whose publisher matches
+   `CN=Infinity UWP Test` in `Package.appxmanifest`. The sample manifest grants
+   `internetClient` for license/network access.
+4. Click **Run bool round trip**. The page shows success or failure; Visual
+   Studio's **Output → Debug** window shows the input, share chain, recovered
+   bools and detailed errors.
+
+The project can compile before the DLLs are added because it loads the DLL at
+runtime. Clicking the button without the platform's DLL will report a load
+failure. `InfinityDll.dll` and every native dependency must match the selected
+architecture and be packaged at the app's package root.
 
 The sample calls `InitializeLicense()` without arguments, as confirmed for the
 UWP DLL. It does not create or pass a license file path; configure any license
@@ -104,9 +103,10 @@ long-running network or compression work should be moved off the UI thread in a
 production app. Debug output may contain a share chain; don't publish sensitive
 output.
 
-These UWP binaries, their dependencies and the sample have not been tested
-together here. Test the packaged app for each architecture, including licensing,
-and run the Windows App Certification Kit before Store distribution.
+The UWP app and its project files have not been compiled or run with MSVC here.
+Test the packaged app on Windows for each architecture, including the actual
+DLL, dependencies and licensing. This is a development test app, not a
+Store-ready release package.
 
 ## ABI assumptions
 
